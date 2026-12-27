@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { allVisible, launch, mismatches, open, openPopup } from "./browser.js";
 
@@ -8,6 +9,20 @@ after(() => context.close());
 
 test("hides distractions and keeps everything useful", async () => {
   assert.deepEqual(await mismatches(await open(context)), []);
+});
+
+test("relabels the login button without the coupon pitch", async () => {
+  const page = await open(context);
+  const label = await page.$eval(".no-login-umc-btn", (el) => {
+    const { content, fontSize } = getComputedStyle(el, "::after");
+    return { content, fontSize };
+  });
+  assert.deepEqual(label, { content: '"登录"', fontSize: "16px" });
+});
+
+test("loads before the page renders, so nothing flashes", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url)));
+  assert.equal(manifest.content_scripts[0].run_at, "document_start");
 });
 
 test("runs on home page URLs only", async () => {
