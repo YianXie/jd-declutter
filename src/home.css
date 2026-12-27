@@ -32,35 +32,15 @@ html:not([data-jd-declutter="off"]) {
   /* ---- Endless product feed (also holds the floating coupon badge) ---- */
   #app,
 
-  /* ---- Coupon / red packet / sign-in popups ---- */
-  #guide-login-bar-2025,
-  .login-bottom-bar-wrapper,
-  .umc-equity,
-  [id^="umc-"],
-  .coupon-package-modal,
-  .coupon-package-modal-simple-new,
-  .jd_pc_dou_popup_mask,
-  .pc-component-pcc-promotional-popup,
-
   /* ---- Brand ads inside the category flyout ---- */
   .jd-main-category-popover-right-col {
     display: none !important;
   }
 
-  /* ---- Top bar: 摸鱼入口, plus the 同款搜低价 and 桌面版 install promos ---- */
-  #shortcut div.shortcut_btn:has(.joy-center-button),
-  #shortcut .fl > div.shortcut_btn {
-    display: none !important;
-  }
-
   /* ---- User card: keep identity, login button and order shortcuts ---- */
-  .userv4_container > :not(.login_info, .order_and_quick, .no-login-umc),
+  .userv4_container
+    > :not(.login_info, .order_and_quick, .no-login-umc, :has(> .order_and_quick)),
   .no-login-umc > :not(.no-login-umc-head, .no-login-umc-btn) {
-    display: none !important;
-  }
-
-  /* ---- Side toolbar: keep cart, account and customer service ---- */
-  .elevator_list > li:not(#Cart, #Me, #ConsumerService) {
     display: none !important;
   }
 

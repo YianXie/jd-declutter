@@ -3,9 +3,10 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const fixture = await readFile(new URL("fixtures/home.html", import.meta.url), "utf8");
+const fixture = (name) => readFile(new URL(`fixtures/${name}.html`, import.meta.url), "utf8");
+const [home, cart] = await Promise.all([fixture("home"), fixture("cart")]);
 
-// Loads the unpacked extension and answers every web request with the fixture,
+// Loads the unpacked extension and answers every web request with a fixture,
 // so tests never touch the real JD.com (which blocks automated browsers).
 export async function launch() {
   const context = await chromium.launchPersistentContext("", {
@@ -13,7 +14,10 @@ export async function launch() {
     args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
   });
   await context.route(/^https?:/, (route) =>
-    route.fulfill({ contentType: "text/html; charset=utf-8", body: fixture }),
+    route.fulfill({
+      contentType: "text/html; charset=utf-8",
+      body: new URL(route.request().url()).host === "cart.jd.com" ? cart : home,
+    }),
   );
   return context;
 }

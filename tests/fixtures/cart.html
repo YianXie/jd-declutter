@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Skeleton of JD's cart: real class prefixes, made-up hashes and content.
+     data-expect says what the extension should do with each element. -->
+<html>
+  <body style="overflow: hidden">
+    <div id="shortcut-2024">
+      <div class="jdmcc-topbar">
+        <ul class="fl">
+          <li id="ttbar-home" class="shortcut_btn" data-expect="show">京东首页</li>
+          <li id="ttbar-login-2024" class="shortcut_btn" data-expect="show">账号</li>
+          <div class="shortcut_btn" data-expect="hide"><div class="tooltip-trigger">桌面版</div></div>
+        </ul>
+        <ul class="fr">
+          <li class="shortcut_btn" data-expect="show">我的订单</li>
+          <div class="shortcut_btn" data-expect="hide"><div class="tooltip-trigger">同款搜低价</div></div>
+          <li class="shortcut_btn cross_platform_entry" data-expect="show">我在APP看过</li>
+          <li class="shortcut_btn jdmcc-signin" data-expect="hide">签到领京豆</li>
+        </ul>
+      </div>
+    </div>
+    <div id="main-cart" class="_mainCart_aaaaa_1">
+      <div id="header_wrap">
+        <div class="_delivery_aaaaa_35" data-expect="show">配送至</div>
+        <input id="key" class="_search_input_aaaaa_23" data-expect="show" />
+      </div>
+      <div class="_cart_center_aaaaa_10">
+        <div class="_superRedBagWrapper_aaaaa_2" data-expect="hide">惊喜红包 立即领取</div>
+        <div class="_redEnvelopeWrapper_aaaaa_1" data-expect="hide">红包即将过期</div>
+        <div class="_reachedReturnWrap_aaaaa_94 _spread_aaaaa_9" data-expect="hide">再买返红包</div>
+        <div class="_vendorHeader_aaaaa_1" data-expect="show">店铺</div>
+        <div class="_shopExtra_aaaaa_1" data-expect="show">运费 去凑单</div>
+        <div class="_good-item_aaaaa_1">
+          <div class="_checkbox_aaaaa_1" data-expect="show">选择</div>
+          <div class="_good-title_aaaaa_1" data-expect="show">示例商品</div>
+          <div class="_project-price_aaaaa_1" data-expect="show">¥10.00</div>
+          <div class="_dailyRedPacketContainer_aaaaa_6" data-expect="show">到手价倒计时</div>
+          <div class="_promotion-select_aaaaa_1" data-expect="show">促销</div>
+          <div class="_cart-number_aaaaa_1" data-expect="show">1</div>
+          <div class="_good-actions_aaaaa_1" data-expect="show">删除</div>
+        </div>
+        <div class="_cart_empty_aaaaa_1" data-expect="show">购物车空空的</div>
+        <div class="_cart-recommend_aaaaa_2" data-expect="hide"><div class="recommend">猜你喜欢</div></div>
+        <div class="_weakDailyRedPacket_aaaaa_1 _hasCorner_aaaaa_2" data-expect="hide">红包 去使用</div>
+        <div id="submitBar" class="_submitBar_aaaaa_1">
+          <div class="_CheckedGoods_aaaaa_1" data-expect="show">已选1件</div>
+          <div id="lower_right_corner" class="_lowerRightCorner_aaaaa_1">
+            <div class="_dialogWrapper_aaaaa_1" data-expect="show">凑单弹窗</div>
+            <div class="_couHelperWrapper_aaaaa_8 _fadeIn_aaaaa_1" data-expect="hide">再买¥20减¥5</div>
+          </div>
+          <div class="_priceInfo_aaaaa_1">
+            <span class="_sumValue_aaaaa_17" data-expect="show">￥10.00</span>
+            <span class="_discountDetail_aaaaa_1" data-expect="show">优惠明细</span>
+            <span class="_bplus_box_aaaaa_67" data-expect="hide">开PLUS更省钱</span>
+          </div>
+          <div class="_submitBtn_aaaaa_1" data-expect="show">去结算</div>
+        </div>
+      </div>
+    </div>
+    <div class="_promotionalPopupWrapper_aaaaa_5" data-expect="hide">红包弹窗</div>
+    <div id="footer-2024" data-expect="show">购物指南</div>
+    <ul class="elevator_list">
+      <li id="Cart" data-expect="show">购物车</li>
+      <li id="ConsumerService" data-expect="show">客服</li>
+      <li id="Plugin" data-expect="hide">插件版</li>
+    </ul>
+  </body>
+</html>

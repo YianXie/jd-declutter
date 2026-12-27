@@ -1,0 +1,35 @@
+/*
+ * Shopping cart (cart.jd.com/cart_index).
+ *
+ * Class names look like _cart-recommend_18y9y_2, where the suffix changes with
+ * every JD release, so match on the prefix. Be conservative here: hide only
+ * what is purely promotional, never anything that affects items, prices,
+ * discounts or checkout.
+ */
+html:not([data-jd-declutter="off"]) {
+  /* ---- 猜你喜欢 product feed ---- */
+  [class*="_cart-recommend_"],
+
+  /* ---- Red packet and spend-more banners above the items ---- */
+  [class*="_superRedBagWrapper_"],
+  [class*="_redEnvelopeWrapper_"],
+  [class*="_reachedReturnWrap_"],
+
+  /* ---- Red packet popup and the strip above the checkout bar ---- */
+  [class*="_promotionalPopupWrapper_"],
+  [class*="_weakDailyRedPacket_"],
+
+  /* ---- Floating 凑单 capsule. Its parent also holds the add-on item dialog,
+          which 去凑单 links in the cart open, so leave the parent alone. ---- */
+  [class*="_couHelperWrapper_"],
+
+  /* ---- PLUS membership upsell next to the total ---- */
+  [class*="_bplus_box_"] {
+    display: none !important;
+  }
+
+  /* The popup hidden above locks scrolling while it is "open". */
+  body:has([class*="_promotionalPopupWrapper_"], .pc-component-pcc-promotional-popup) {
+    overflow: visible !important;
+  }
+}

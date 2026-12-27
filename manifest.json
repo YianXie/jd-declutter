@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "JD Declutter",
-  "version": "0.1.0",
-  "description": "Removes ads, coupons, red packets and other distractions from the JD.com home page.",
+  "version": "0.2.0",
+  "description": "Removes ads, coupons, red packets and other distractions from the JD.com home page and shopping cart.",
   "minimum_chrome_version": "120",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
   "action": {
@@ -14,7 +14,18 @@
   "content_scripts": [
     {
       "matches": ["https://www.jd.com/", "https://www.jd.com/?*", "https://www.jd.com/index.html*"],
-      "css": ["src/home.css"],
+      "css": ["src/common.css", "src/home.css"],
+      "js": ["src/toggle.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://cart.jd.com/",
+        "https://cart.jd.com/?*",
+        "https://cart.jd.com/cart_index*",
+        "https://cart.jd.com/cart.action*"
+      ],
+      "css": ["src/common.css", "src/cart.css"],
       "js": ["src/toggle.js"],
       "run_at": "document_start"
     }

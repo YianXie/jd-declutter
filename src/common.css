@@ -1,0 +1,23 @@
+/* Top bar, side toolbar and popups shared by JD.com pages. */
+html:not([data-jd-declutter="off"]) {
+  /* ---- Top bar: 摸鱼入口, 签到领京豆, 同款搜低价 and 桌面版 ---- */
+  .jdmcc-topbar div.shortcut_btn:has(.joy-center-button),
+  .jdmcc-topbar .fl > div.shortcut_btn,
+  .jdmcc-topbar .fr > div.shortcut_btn:has(.tooltip-trigger),
+  .jdmcc-topbar .jdmcc-signin,
+
+  /* ---- Side toolbar: keep cart, account and customer service ---- */
+  .elevator_list > li:not(#Cart, #Me, #ConsumerService),
+
+  /* ---- Coupon / red packet / sign-in popups ---- */
+  #guide-login-bar-2025,
+  .login-bottom-bar-wrapper,
+  .umc-equity,
+  [id^="umc-"],
+  .coupon-package-modal,
+  .coupon-package-modal-simple-new,
+  .jd_pc_dou_popup_mask,
+  .pc-component-pcc-promotional-popup {
+    display: none !important;
+  }
+}

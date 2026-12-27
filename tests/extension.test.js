@@ -22,14 +22,28 @@ test("relabels the login button without the coupon pitch", async () => {
 
 test("loads before the page renders, so nothing flashes", async () => {
   const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url)));
-  assert.equal(manifest.content_scripts[0].run_at, "document_start");
+  for (const script of manifest.content_scripts) assert.equal(script.run_at, "document_start");
 });
 
 test("runs on home page URLs only", async () => {
   for (const url of ["https://www.jd.com/?cu=true", "https://www.jd.com/index.html"])
     assert.deepEqual(await mismatches(await open(context, url)), [], url);
-  for (const url of ["https://www.jd.com/other", "https://item.jd.com/1.html", "https://cart.jd.com/"])
+  for (const url of ["https://www.jd.com/other", "https://item.jd.com/1.html"])
     assert.ok(await allVisible(await open(context, url)), url);
+});
+
+test("cart: hides promos, keeps items, discounts and checkout", async () => {
+  for (const path of ["cart_index", "cart_index?a=1", "", "cart.action"])
+    assert.deepEqual(await mismatches(await open(context, `https://cart.jd.com/${path}`)), [], path);
+  assert.ok(await allVisible(await open(context, "https://cart.jd.com/other")));
+});
+
+test("cart: unlocks scrolling only for the popup it hides", async () => {
+  const page = await open(context, "https://cart.jd.com/cart_index");
+  const overflow = () => page.$eval("body", (el) => getComputedStyle(el).overflowY);
+  assert.equal(await overflow(), "visible");
+  await page.$eval("[class*=_promotionalPopupWrapper_]", (el) => el.remove());
+  assert.equal(await overflow(), "hidden");
 });
 
 test("keeps the page scrollable and the top bar readable", async () => {
