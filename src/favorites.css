@@ -1,0 +1,11 @@
+/* 商品收藏 (t.jd.com/home/follow), which still uses JD's old layout. */
+html:not([data-jd-declutter="off"]) {
+  /* ---- 根据您的关注为您推荐 ---- */
+  .mf-promotion,
+  #shareRec,
+
+  /* ---- 调查问卷 in the side toolbar ---- */
+  #bp-research {
+    display: none !important;
+  }
+}

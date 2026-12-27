@@ -1,16 +1,21 @@
 # JD Declutter
 
-A Chrome extension that strips the ads, coupons, red packets and other
-distractions from the [JD.com](https://www.jd.com/) home page and
-[shopping cart](https://cart.jd.com/cart_index).
+A Chrome extension that strips the ads, coupons, red packets, recommendation
+feeds and other distractions from [JD.com](https://www.jd.com/).
 
-**Home page.** Kept: search, categories, account, cart, orders, customer service, footer.
-Removed: the product feed and all promo tiles, 摸鱼入口, 短剧, 签到, coupons and
-red packets, suggested searches, brand ads, and app/plugin install prompts.
+| Page | Removed | Kept |
+| --- | --- | --- |
+| Home | Product feed and promo tiles, 摸鱼入口, 短剧, 签到, coupons, red packets | Search, categories, account card, footer |
+| Search, category lists | Results labelled 广告, the ad strip below them | All other results, filters, pages |
+| Product | 看了又看, 最近感兴趣, 搭配购买 / 为你推荐, 签到领豆, 榜单, enterprise promos | Price, subsidies, 可再享, 降价通知, delivery, warranties, instalments, reviews |
+| Cart | 猜你喜欢, red packet banners, 凑单 capsule, PLUS upsells, 获取AI搭配 | Items, item promotions, discount breakdown, checkout |
+| 我的京东 | Product feed, 看剧 / 小说 / 游戏, 签到, PLUS card | Orders, favorites, history, wallet |
+| 商品收藏 | 根据您的关注为您推荐 | Favorites |
+| 我的订单, 我的足迹 | Only the shared clutter below | Everything else |
 
-**Cart.** Kept: items, item promotions, the discount breakdown and checkout.
-Removed: 猜你喜欢, red packet banners and popups, the floating 凑单 capsule and
-PLUS upsells.
+Everywhere: suggested searches, 签到领京豆, 同款搜低价, app and plugin install
+prompts, and coupon popups. Checkout and payment pages are deliberately left
+untouched, so nothing about a cost is ever hidden.
 
 ## Install
 
@@ -21,15 +26,15 @@ Click the toolbar icon to switch it off and on.
 
 ## How it works
 
-`src/home.css`, `src/cart.css` and the shared `src/common.css` do all the work,
-scoped to `html:not([data-jd-declutter="off"])`.
+One stylesheet per page in `src/`, plus the shared `src/common.css`, does all the
+work, scoped to `html:not([data-jd-declutter="off"])`.
 They load before the page renders, so nothing flashes. `src/toggle.js` sets that
 attribute from the popup switch.
 
 JD changes its promos constantly, so the stylesheets hide the containers they
 are mounted in and, where useful and promotional items share a container, list
-what to keep. To support another JD page, add a stylesheet and a
-`content_scripts` entry in `manifest.json`.
+what to keep. To support another JD page, add a stylesheet, a `content_scripts`
+entry in `manifest.json`, and a fixture in `tests/fixtures/`.
 
 ## Develop
 

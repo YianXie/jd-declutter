@@ -1,0 +1,14 @@
+/* 我的京东 (home.jd.com). Class suffixes change per release; match prefixes. */
+html:not([data-jd-declutter="off"]) {
+  /* ---- Product feed, with its 推荐 / 足迹 tabs ---- */
+  [class*="_wrapper_"]:has(> [class*="_tab_header_drawer_"]),
+
+  /* ---- 看剧 / 小说 / 游戏 ---- */
+  [class*="_entertainmentGroup_"],
+
+  /* ---- 签到领京豆 bar and PLUS upsell in the account card ---- */
+  [class*="_bottomBarCard_"],
+  [class*="_plusCardWrapper_"] {
+    display: none !important;
+  }
+}

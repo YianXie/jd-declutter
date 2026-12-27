@@ -1,0 +1,27 @@
+/*
+ * Product page (item.jd.com/<sku>.html).
+ *
+ * Kept on purpose: subsidies, 可再享 offers, 降价通知, delivery, warranties and
+ * instalments, because they affect what you pay or get.
+ */
+html:not([data-jd-declutter="off"]) {
+  /* ---- 看了又看: endless feed below the product, and the 推荐 tab that
+          scrolls to it ---- */
+  .page-end,
+  #TJ-tab-column,
+
+  /* ---- 最近感兴趣 drawer on the left edge ---- */
+  .continuous-panel,
+  .continuous-toggle,
+
+  /* ---- 搭配购买 / 为你推荐 inside the reviews section ---- */
+  #waist-root,
+
+  /* ---- Beside the price: enterprise and desktop-alert promos, 榜单 badge.
+          The notice slot shows either 签到领豆 or the useful 降价通知. ---- */
+  .page-right-lachine,
+  .page-right-ranking,
+  .product-price-panel--options-notice-wrap:has(.product-price-panel--bean-sign) {
+    display: none !important;
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Skeleton of 我的京东: real ids/classes, made-up hashes and content.
+     data-expect says what the extension should do with each element. -->
+<html>
+  <body>
+    <div class="jdmcc-topbar">
+      <ul class="fl">
+        <li id="ttbar-login-2024" class="shortcut_btn" data-expect="show">账号</li>
+        <div class="shortcut_btn" data-expect="hide"><div class="tooltip-trigger">桌面版</div></div>
+      </ul>
+      <ul class="fr">
+        <li class="shortcut_btn" data-expect="show">我的订单</li>
+        <li class="shortcut_btn jdmcc-signin" data-expect="hide">签到领京豆</li>
+      </ul>
+    </div>
+    <input class="jd_pc_search_bar_react_search_input" data-expect="show" />
+    <div class="jd_pc_search_bar_react_dark_text_text" data-expect="hide">推荐搜索</div>
+    <div id="hotword" data-expect="hide">推荐搜索</div>
+    <div class="_left_menu_center_aaaaa_1" data-expect="show">订单中心</div>
+    <div class="_userTop_aaaaa_1">
+      <div class="_info_aaaaa_1">
+        <div class="_level_aaaaa_1" data-expect="show">普通会员</div>
+        <div class="_plusCardWrapper_aaaaa_1" data-expect="hide">PLUS会员</div>
+      </div>
+      <div class="_wallet_aaaaa_1">
+        <div class="_top_aaaaa_1" data-expect="show">优惠券 京豆 礼品卡</div>
+        <div class="_bottom_aaaaa_1"><div class="_bottomBarCard_aaaaa_1" data-expect="hide">签到领京豆</div></div>
+      </div>
+    </div>
+    <div class="_orders_aaaaa_1" data-expect="show">我的订单</div>
+    <div class="_follow_aaaaa_1" data-expect="show">我的收藏 我的足迹</div>
+    <div class="_usually_aaaaa_1" data-expect="show">常购清单</div>
+    <div class="_entertainmentGroup_aaaaa_1" data-expect="hide">看剧 小说 游戏</div>
+    <div class="_wrapper_aaaaa_1">
+      <div data-expect="show">其他内容</div>
+      <div class="_wrapper_bbbbb_1" data-expect="hide">
+        <div class="_tab_header_drawer_aaaaa_1">推荐 足迹</div>
+        <div class="recommend">商品</div>
+      </div>
+    </div>
+    <section id="browsingCenter" data-expect="show">足迹列表</section>
+    <ul class="elevator_list">
+      <li id="Cart" data-expect="show">购物车</li>
+      <li id="Feedback" data-expect="hide">反馈</li>
+    </ul>
+  </body>
+</html>

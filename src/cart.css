@@ -23,13 +23,17 @@ html:not([data-jd-declutter="off"]) {
           which 去凑单 links in the cart open, so leave the parent alone. ---- */
   [class*="_couHelperWrapper_"],
 
-  /* ---- PLUS membership upsell next to the total ---- */
-  [class*="_bplus_box_"] {
+  /* ---- PLUS upsells next to the total and beside the shipping notice ---- */
+  [class*="_bplus_box_"],
+  [class*="_shopExtraWrapper_"] a[href*="plus.jd.com"],
+
+  /* ---- 获取AI搭配: button and suggestions under each item ---- */
+  [class*="_matchAIGoods_"] {
     display: none !important;
   }
 
   /* The popup hidden above locks scrolling while it is "open". */
-  body:has([class*="_promotionalPopupWrapper_"], .pc-component-pcc-promotional-popup) {
+  body:has([class*="_promotionalPopupWrapper_"]) {
     overflow: visible !important;
   }
 }

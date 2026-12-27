@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Skeleton of JD's product page: real ids/classes, made-up hashes and content.
+     data-expect says what the extension should do with each element. -->
+<html>
+  <body>
+    <div class="jdmcc-topbar">
+      <ul class="fl">
+        <li id="ttbar-login-2024" class="shortcut_btn" data-expect="show">账号</li>
+        <div class="shortcut_btn" data-expect="hide"><div class="tooltip-trigger">桌面版</div></div>
+      </ul>
+      <ul class="fr">
+        <li class="shortcut_btn" data-expect="show">我的订单</li>
+        <li class="shortcut_btn jdmcc-signin" data-expect="hide">签到领京豆</li>
+      </ul>
+    </div>
+    <input class="jd_pc_search_bar_react_search_input" data-expect="show" />
+    <div class="jd_pc_search_bar_react_dark_text_text" data-expect="hide">推荐搜索</div>
+    <div id="hotword" data-expect="hide">推荐搜索</div>
+    <div class="continuous-panel" data-expect="hide">最近感兴趣</div>
+    <div class="continuous-toggle" data-expect="hide">&gt;</div>
+    <div class="page-content">
+      <div class="page-content-left">
+        <div id="spec-n1" data-expect="show">图片</div>
+        <div class="left-tabs-nav">
+          <div id="DJP-tab-column" class="item" data-expect="show">大家评</div>
+          <div id="SHBZ-tab-column" class="item" data-expect="show">售后保障</div>
+          <div id="TJ-tab-column" class="item" data-expect="hide">推荐</div>
+        </div>
+        <div class="left-tabs-item everyone-reviews">
+          <div id="comment-root" data-expect="show">买家评价</div>
+          <div id="answers-root" data-expect="show">问大家</div>
+          <div><div id="waist-root" data-expect="hide">搭配购买 为你推荐</div></div>
+        </div>
+        <div class="left-tabs-item" data-expect="show">商品详情</div>
+      </div>
+      <div class="page-content-right">
+        <div class="page-right-banber" data-expect="show">政府补贴 最高减¥500</div>
+        <div class="page-right-skuname" data-expect="show">示例商品</div>
+        <div class="page-right-sticky-floor">
+          <div class="page-right-price">
+            <span class="product-price--main" data-expect="show">¥10</span>
+            <span class="product-price-panel--options-notice-wrap" data-expect="hide">
+              <span class="product-price-panel--bean-sign">签到领豆</span>
+            </span>
+            <span class="product-price-panel--options-notice-wrap" data-expect="show">
+              <span class="product-price-panel--options-notice">降价通知</span>
+            </span>
+          </div>
+          <div class="page-right-discount" data-expect="show">可再享</div>
+        </div>
+        <div class="page-right-lachine" data-expect="hide">企业会员 桌面提醒</div>
+        <div class="page-right-ranking" data-expect="hide">热卖榜</div>
+        <div class="page-right-AddressComponent" data-expect="show">送至</div>
+        <div class="page-right-spec" data-expect="show">颜色</div>
+        <div class="page-right-serviceOption" data-expect="show">全保换新</div>
+        <div class="page-right-whitebar" data-expect="show">白条分期</div>
+        <div id="add-to-cart" data-expect="show">加入购物车</div>
+      </div>
+    </div>
+    <div class="page-end" data-expect="hide"><div class="recommend">看了又看</div></div>
+    <div class="page-footer" data-expect="show">购物指南</div>
+    <ul class="elevator_list">
+      <li id="Cart" data-expect="show">购物车</li>
+      <li id="QRCode" data-expect="show">手机查看</li>
+      <li id="Plugin" data-expect="hide">插件版</li>
+      <li id="Feedback">
+        <a data-expect="show">反馈</a>
+        <ul class="elevator_list children">
+          <li id="Aiquestionnaire" data-expect="hide">调研</li>
+          <li id="Report" data-expect="show">举报</li>
+        </ul>
+      </li>
+    </ul>
+  </body>
+</html>

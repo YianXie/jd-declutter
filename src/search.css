@@ -1,0 +1,15 @@
+/*
+ * Search results (search.jd.com) and category lists (list.jd.com), which are
+ * the same app. Class names look like _ad_e19mr_73 with a suffix that changes
+ * per release, so match on the prefix.
+ */
+html:not([data-jd-declutter="off"]) {
+  /* ---- Results JD labels 广告. Checks for a class that starts with _ad_, so
+          e.g. _addCart_ does not count, and for a label that has content. ---- */
+  [data-sku]:has([class^="_ad_"]:not(:empty), [class*=" _ad_"]:not(:empty)),
+
+  /* ---- Strip of 广告 products below the results ---- */
+  #advertisingCenter {
+    display: none !important;
+  }
+}

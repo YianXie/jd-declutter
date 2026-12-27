@@ -15,10 +15,8 @@ html:not([data-jd-declutter="off"]) {
   /* 签到领京豆, 短剧, 抽红包 to the right of the search box */
   #treasure,
 
-  /* ---- Search ads: suggested keywords and the rotating placeholder ---- */
+  /* ---- Suggested searches (old search box) ---- */
   #hotwords,
-  #hotword,
-  .jd_pc_search_bar_react_dark_text_text,
 
   /* ---- Product tiles, carousels, subsidies, 新人专享, 单单领好礼 ---- */
   .fs_col2,

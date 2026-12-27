@@ -1,6 +1,6 @@
 {
   "name": "jd-declutter",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Chrome extension that removes ads, coupons and other distractions from JD.com",
   "type": "module",

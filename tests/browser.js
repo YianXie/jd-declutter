@@ -3,8 +3,23 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const fixture = (name) => readFile(new URL(`fixtures/${name}.html`, import.meta.url), "utf8");
-const [home, cart] = await Promise.all([fixture("home"), fixture("cart")]);
+// The inline style stands in for JD's own CSS, which our rules must outrank.
+const fixture = async (name) =>
+  (await readFile(new URL(`fixtures/${name}.html`, import.meta.url), "utf8")).replaceAll(
+    'data-expect="hide"',
+    'data-expect="hide" style="display: block"',
+  );
+
+// Which fixture stands in for each JD host. Anything else gets the home page.
+const fixtures = {
+  "cart.jd.com": "cart",
+  "search.jd.com": "search",
+  "list.jd.com": "search",
+  "item.jd.com": "item",
+  "home.jd.com": "my-jd",
+  "t.jd.com": "favorites",
+  "order.jd.com": "orders",
+};
 
 // Loads the unpacked extension and answers every web request with a fixture,
 // so tests never touch the real JD.com (which blocks automated browsers).
@@ -13,10 +28,10 @@ export async function launch() {
     channel: "chromium",
     args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
   });
-  await context.route(/^https?:/, (route) =>
+  await context.route(/^https?:/, async (route) =>
     route.fulfill({
       contentType: "text/html; charset=utf-8",
-      body: new URL(route.request().url()).host === "cart.jd.com" ? cart : home,
+      body: await fixture(fixtures[new URL(route.request().url()).host] ?? "home"),
     }),
   );
   return context;

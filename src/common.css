@@ -1,4 +1,4 @@
-/* Top bar, side toolbar and popups shared by JD.com pages. */
+/* Top bar, search box, side toolbar and popups shared by JD.com pages. */
 html:not([data-jd-declutter="off"]) {
   /* ---- Top bar: 摸鱼入口, 签到领京豆, 同款搜低价 and 桌面版 ---- */
   .jdmcc-topbar div.shortcut_btn:has(.joy-center-button),
@@ -6,8 +6,13 @@ html:not([data-jd-declutter="off"]) {
   .jdmcc-topbar .fr > div.shortcut_btn:has(.tooltip-trigger),
   .jdmcc-topbar .jdmcc-signin,
 
-  /* ---- Side toolbar: keep cart, account and customer service ---- */
-  .elevator_list > li:not(#Cart, #Me, #ConsumerService),
+  /* ---- Suggested searches and the rotating placeholder ---- */
+  #hotword,
+  .jd_pc_search_bar_react_dark_text_text,
+
+  /* ---- Side toolbar: keep cart, account, customer service and, on product
+          pages, 手机查看 and 举报 (nested inside the 反馈 item) ---- */
+  .elevator_list > li:not(#Cart, #Me, #ConsumerService, #QRCode, #Report, :has(#Report)),
 
   /* ---- Coupon / red packet / sign-in popups ---- */
   #guide-login-bar-2025,
@@ -19,5 +24,18 @@ html:not([data-jd-declutter="off"]) {
   .jd_pc_dou_popup_mask,
   .pc-component-pcc-promotional-popup {
     display: none !important;
+  }
+
+  /* Popups hidden above can lock scrolling while they are "open". Unlock only
+     then, because dialogs we keep need the lock. */
+  body:has(
+      .umc-equity,
+      [id^="umc-"],
+      .coupon-package-modal,
+      .coupon-package-modal-simple-new,
+      .jd_pc_dou_popup_mask,
+      .pc-component-pcc-promotional-popup
+    ) {
+    overflow: visible !important;
   }
 }
