@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "JD Declutter",
+  "version": "0.1.0",
+  "description": "Removes ads, coupons, red packets and other distractions from the JD.com home page.",
+  "minimum_chrome_version": "120",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "JD Declutter",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.jd.com/", "https://www.jd.com/?*", "https://www.jd.com/index.html*"],
+      "css": ["src/home.css"],
+      "js": ["src/toggle.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
