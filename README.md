@@ -47,3 +47,7 @@ npm run icons   # regenerate icons/
 
 Tests use local fixtures because JD blocks automated browsers. After changing
 the CSS, also check the live page by hand.
+
+## License
+
+[MIT](LICENSE)
