@@ -1,0 +1,47 @@
+import { chromium } from "playwright";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const fixture = await readFile(new URL("fixtures/home.html", import.meta.url), "utf8");
+
+// Loads the unpacked extension and answers every web request with the fixture,
+// so tests never touch the real JD.com (which blocks automated browsers).
+export async function launch() {
+  const context = await chromium.launchPersistentContext("", {
+    channel: "chromium",
+    args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
+  });
+  await context.route(/^https?:/, (route) =>
+    route.fulfill({ contentType: "text/html; charset=utf-8", body: fixture }),
+  );
+  return context;
+}
+
+export async function open(context, url = "https://www.jd.com/") {
+  const page = await context.newPage();
+  await page.goto(url);
+  return page;
+}
+
+// Elements whose visibility differs from their data-expect attribute.
+export const mismatches = (page) =>
+  page.$$eval("[data-expect]", (elements) =>
+    elements
+      .filter((el) => el.checkVisibility() !== (el.dataset.expect === "show"))
+      .map((el) => `${el.dataset.expect}: ${el.id || el.className} ${el.textContent.trim()}`),
+  );
+
+export const allVisible = (page) =>
+  page.$$eval("[data-expect]", (elements) => elements.every((el) => el.checkVisibility()));
+
+export async function openPopup(context) {
+  const page = await context.newPage();
+  await page.goto("chrome://extensions");
+  const id = await page.evaluate(async () => {
+    const all = await chrome.developerPrivate.getExtensionsInfo();
+    return all.find((extension) => extension.name === "JD Declutter").id;
+  });
+  await page.goto(`chrome-extension://${id}/popup/popup.html`);
+  return page;
+}

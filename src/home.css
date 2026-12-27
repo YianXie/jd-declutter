@@ -112,7 +112,8 @@ html:not([data-jd-declutter="off"]) {
   .jd-main-category {
     padding-bottom: 10px;
   }
-  .userv4_container {
+  /* The id outranks an !important height in one of JD's own variants. */
+  #J_user .userv4_container {
     height: auto !important;
     padding-bottom: 16px !important;
   }

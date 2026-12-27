@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- Skeleton of JD's home page: real ids/classes, made-up content.
+     data-expect says what the extension should do with each element. -->
+<html class="new_version better_style">
+  <body class="new_version better_style" style="overflow: hidden">
+    <div id="umc-checkin-modal-wrap" data-expect="hide">签到弹窗</div>
+    <div class="umc-equity" data-expect="hide">红包弹窗</div>
+    <div id="shortcut">
+      <div class="jdmcc-topbar jdmcc-topbar-white-font">
+        <ul class="fl">
+          <li id="ttbar-login-2024" class="shortcut_btn" data-expect="show">账号</li>
+          <li class="shortcut_btn shortcut_company_entrance" data-expect="show">切换企业版</li>
+          <div class="shortcut_btn" data-expect="hide"><li class="shortcut_btn">同款搜低价</li></div>
+          <div class="shortcut_btn" data-expect="hide"><li class="shortcut_btn">桌面版</li></div>
+        </ul>
+        <ul class="fr">
+          <li class="shortcut_btn" data-expect="show"><div class="dt" id="my-cart"><a>购物车</a></div></li>
+          <li class="shortcut_btn" data-expect="show"><div class="dt"><a>我的订单</a></div></li>
+          <div class="shortcut_btn" data-expect="show"><li>我在APP看过</li></div>
+          <div class="shortcut_btn" data-expect="hide">
+            <li class="shortcut_btn"><span class="joy-center-button">摸鱼入口</span></li>
+          </div>
+        </ul>
+      </div>
+    </div>
+    <div id="J_enjoyTop_new" data-expect="hide">大促横幅</div>
+    <div id="J_enjoyTop" data-expect="hide">大促横幅</div>
+    <div id="pageTabWrap" data-expect="hide">频道</div>
+    <div id="header">
+      <div id="logo" data-expect="show">京东</div>
+      <div id="search">
+        <div id="jingyanWrapper" data-expect="show">京言AI</div>
+        <div class="search-m">
+          <div class="form include_jingyan">
+            <div class="jd_pc_search_bar_react_dark_text_text" data-expect="hide">瓷砖空鼓专用胶</div>
+            <input class="jd_pc_search_bar_react_search_input" data-expect="show" />
+            <button class="jd_pc_search_bar_react_search_btn" data-expect="show">搜索</button>
+            <div id="hotword" data-expect="hide">苹果15手机壳</div>
+          </div>
+        </div>
+      </div>
+      <div id="hotwords" data-expect="hide">苹果15手机</div>
+      <div id="treasure">
+        <div class="checkin_entry" data-expect="hide">签到最高领888京豆</div>
+        <div class="promo_second" data-expect="hide">短剧</div>
+      </div>
+    </div>
+    <div class="fs">
+      <div class="jd_fs_container fs_inner">
+        <div class="fs_col1">
+          <div class="jd-main-category-wrapper">
+            <ul class="jd-main-category">
+              <li class="jd-main-category-item" data-expect="show">冰洗 / 空调</li>
+            </ul>
+            <div class="jd-main-category-popover-wrapper">
+              <div class="jd-main-category-popover-left-col" data-expect="show">分类</div>
+              <div class="jd-main-category-popover-right-col" data-expect="hide">品牌广告</div>
+            </div>
+          </div>
+        </div>
+        <div class="fs_col2" data-expect="hide"><div id="J_core">轮播 国家补贴</div></div>
+        <div class="fs_col3">
+          <div id="J_user">
+            <div class="userv4_container normal_bg" style="height: 241px">
+              <div class="login_info" data-expect="show">示例用户 切换账号 退出</div>
+              <a class="user_type_normal" data-expect="hide">PLUS会员</a>
+              <div class="user_rights_wrap" data-expect="hide">优惠券 京豆 红包</div>
+              <div class="some-new-promo" data-expect="hide">10元优惠仅剩3小时</div>
+              <div class="order_and_quick" data-expect="show">我的订单 浏览记录</div>
+            </div>
+            <div class="userv4_container no_login_bg">
+              <div class="no-login-umc">
+                <div class="no-login-umc-head" data-expect="show">Hi~</div>
+                <div class="no-login-umc-content" data-expect="hide">每日好礼</div>
+                <div class="no-login-umc-btn" data-expect="show">登录并领取</div>
+              </div>
+            </div>
+          </div>
+          <div id="brandEntry" data-expect="hide">品牌团</div>
+        </div>
+      </div>
+      <div id="J_checkin_bar" data-expect="hide">签到</div>
+      <div class="middle-floor-wrapper" data-expect="hide">新人专享 新人单单领好礼</div>
+    </div>
+    <div id="app">
+      <div id="J_feeds" data-expect="hide">商品</div>
+      <div id="right-bottom-float-badge" data-expect="hide">10元 领优惠</div>
+    </div>
+    <div id="J_footer" data-expect="show">购物指南</div>
+    <div id="guide-login-bar-2025" data-expect="hide">登录领红包</div>
+    <div id="jdccm-elevator">
+      <ul class="elevator_list">
+        <li id="Cart" data-expect="show">购物车</li>
+        <li id="Me" data-expect="show">我的</li>
+        <li id="ConsumerService" data-expect="show">客服</li>
+        <li id="Desktop" data-expect="hide">桌面版</li>
+        <li id="Plugin" data-expect="hide">插件版</li>
+        <li id="Feedback" data-expect="hide">反馈</li>
+        <li id="AIResearch" data-expect="hide">调研</li>
+      </ul>
+    </div>
+  </body>
+</html>
