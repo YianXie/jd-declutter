@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "icons": "node scripts/make-icons.js"
+    "icons": "node scripts/make-icons.js",
+    "store-images": "node scripts/make-store-images.js",
+    "zip": "mkdir -p artifacts && rm -f artifacts/jd-declutter.zip && zip -rX artifacts/jd-declutter.zip manifest.json icons popup src LICENSE -x '*.DS_Store'"
   },
   "devDependencies": {
     "playwright": "1.65.0"

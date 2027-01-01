@@ -11,7 +11,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="
 const browser = await chromium.launch();
 for (const size of [16, 32, 48, 128]) {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
-  await page.setContent(`<style>body{margin:0}svg{display:block}</style>${svg}`);
+  // The Chrome Web Store wants 96px artwork inside the 128px icon.
+  const padding = size === 128 ? 16 : 0;
+  await page.setContent(
+    `<style>body{margin:${padding}px}svg{display:block}</style><div style="height:${size - 2 * padding}px">${svg}</div>`,
+  );
   await page.screenshot({ path: `icons/${size}.png`, omitBackground: true });
 }
 await browser.close();

@@ -43,10 +43,22 @@ npm install
 npx playwright install chromium
 npm test        # real extension in Chromium, against tests/fixtures/
 npm run icons   # regenerate icons/
+npm run store-images   # regenerate the images in store/
+npm run zip     # package artifacts/jd-declutter.zip for the Chrome Web Store
 ```
 
 Tests use local fixtures because JD blocks automated browsers. After changing
 the CSS, also check the live page by hand.
+
+## Publish
+
+Bump `version` in `manifest.json` (and `package.json`) for every upload after the
+first, run `npm run zip`, and upload the result. The listing text, privacy
+answers and images are in [`store/`](store/listing.md).
+
+## Privacy
+
+Nothing is collected. See the [privacy policy](PRIVACY.md).
 
 ## License
 
