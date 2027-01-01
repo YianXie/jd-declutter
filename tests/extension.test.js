@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { allVisible, launch, mismatches, open, openPopup } from "./browser.js";
+import { allVisible, launch, mismatches, open, openPopup, root } from "./browser.js";
 
 let context;
 before(async () => (context = await launch()));
@@ -138,3 +140,36 @@ test("popup switch applies to open tabs at once and survives reloads", async () 
   await settles(false);
   assert.deepEqual(await mismatches(page), []);
 });
+
+// Chrome's UI language cannot be set portably, so load a copy of the extension
+// that has only the one language.
+for (const locale of ["en", "zh_CN"])
+  test(`shows its name, summary and popup in ${locale}`, async () => {
+    const copy = await mkdtemp(join(tmpdir(), "jd-declutter-"));
+    let localized;
+    try {
+      for (const path of ["icons", "popup", "src", `_locales/${locale}`])
+        await cp(join(root, path), join(copy, path), { recursive: true });
+      const manifest = JSON.parse(await readFile(join(root, "manifest.json")));
+      await writeFile(
+        join(copy, "manifest.json"),
+        JSON.stringify({ ...manifest, default_locale: locale }),
+      );
+      const messages = JSON.parse(await readFile(join(root, `_locales/${locale}/messages.json`)));
+      // Chrome Web Store limits.
+      assert.ok(messages.name.message.length <= 75);
+      assert.ok(messages.description.message.length <= 132);
+
+      localized = await launch(copy);
+      const popup = await openPopup(localized);
+      const shown = await popup.evaluate(() => {
+        const { name, description } = chrome.runtime.getManifest();
+        const toggle = document.querySelector("label").innerText.trim();
+        return { lang: document.documentElement.lang, name, description, toggle };
+      });
+      for (const [key, text] of Object.entries(shown)) assert.equal(text, messages[key].message);
+    } finally {
+      await localized?.close();
+      await rm(copy, { recursive: true });
+    }
+  });

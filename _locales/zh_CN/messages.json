@@ -1,0 +1,6 @@
+{
+  "lang": { "message": "zh-CN" },
+  "name": { "message": "JD Declutter - 京东页面净化" },
+  "description": { "message": "隐藏京东网页上的广告、优惠券、红包、推荐信息流等干扰内容，清爽购物。" },
+  "toggle": { "message": "净化京东页面" }
+}

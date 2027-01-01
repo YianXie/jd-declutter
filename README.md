@@ -26,7 +26,8 @@ untouched, so nothing about a cost is ever hidden.
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose this folder.
 
-Click the toolbar icon to switch it off and on.
+Click the toolbar icon to switch it off and on. The extension is in English and
+Simplified Chinese, following the browser's language.
 
 ## How it works
 
@@ -39,6 +40,8 @@ JD changes its promos constantly, so the stylesheets hide the containers they
 are mounted in and, where useful and promotional items share a container, list
 what to keep. To support another JD page, add a stylesheet, a `content_scripts`
 entry in `manifest.json`, and a fixture in `tests/fixtures/`.
+
+Translations are in `_locales/`.
 
 ## Develop
 

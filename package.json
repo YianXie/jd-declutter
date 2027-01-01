@@ -1,6 +1,6 @@
 {
   "name": "jd-declutter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Chrome extension that removes ads, coupons and other distractions from JD.com",
   "type": "module",
@@ -8,7 +8,7 @@
     "test": "node --test tests/*.test.js",
     "icons": "node scripts/make-icons.js",
     "store-images": "node scripts/make-store-images.js",
-    "zip": "mkdir -p artifacts && rm -f artifacts/jd-declutter.zip && zip -rX artifacts/jd-declutter.zip manifest.json icons popup src LICENSE -x '*.DS_Store'"
+    "zip": "mkdir -p artifacts && rm -f artifacts/jd-declutter.zip && zip -rX artifacts/jd-declutter.zip manifest.json _locales icons popup src LICENSE -x '*.DS_Store'"
   },
   "devDependencies": {
     "playwright": "1.65.0"

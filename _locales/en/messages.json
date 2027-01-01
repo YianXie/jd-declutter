@@ -1,0 +1,8 @@
+{
+  "lang": { "message": "en", "description": "Language tag for the popup's HTML" },
+  "name": { "message": "JD Declutter" },
+  "description": {
+    "message": "Removes ads, coupons, red packets and other distractions from JD.com."
+  },
+  "toggle": { "message": "Declutter JD.com", "description": "Label of the popup's on/off switch" }
+}

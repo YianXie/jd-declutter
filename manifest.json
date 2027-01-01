@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "JD Declutter",
-  "version": "0.3.0",
-  "description": "Removes ads, coupons, red packets and other distractions from JD.com.",
+  "name": "__MSG_name__",
+  "version": "0.4.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
   "minimum_chrome_version": "120",
   "icons": {
     "16": "icons/16.png",
@@ -11,7 +12,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "JD Declutter",
+    "default_title": "__MSG_name__",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/16.png",

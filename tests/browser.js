@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
+export const root = fileURLToPath(new URL("..", import.meta.url));
 // The inline style stands in for JD's own CSS, which our rules must outrank.
 const fixture = async (name) =>
   (await readFile(new URL(`fixtures/${name}.html`, import.meta.url), "utf8")).replaceAll(
@@ -23,10 +23,10 @@ const fixtures = {
 
 // Loads the unpacked extension and answers every web request with a fixture,
 // so tests never touch the real JD.com (which blocks automated browsers).
-export async function launch() {
+export async function launch(extension = root) {
   const context = await chromium.launchPersistentContext("", {
     channel: "chromium",
-    args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
+    args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
   });
   await context.route(/^https?:/, async (route) =>
     route.fulfill({
@@ -59,7 +59,7 @@ export async function openPopup(context) {
   await page.goto("chrome://extensions");
   const id = await page.evaluate(async () => {
     const all = await chrome.developerPrivate.getExtensionsInfo();
-    return all.find((extension) => extension.name === "JD Declutter").id;
+    return all.find((extension) => extension.name.startsWith("JD Declutter")).id;
   });
   await page.goto(`chrome-extension://${id}/popup/popup.html`);
   return page;
