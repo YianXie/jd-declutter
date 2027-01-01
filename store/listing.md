@@ -29,8 +29,9 @@ Copy these into the [developer dashboard](https://chrome.google.com/webstore/dev
 
 **Language:** English
 
-**Images:** `icons/128.png` (store icon), `store/screenshot.png` (1280×800),
-`store/promo-tile.png` (440×280)
+**Images:** `icons/128.png` (store icon), `store/promo-tile.png`
+(440×280), and these 1280×800 screenshots in order: `store/before-after.png`,
+`store/screenshot-home.png`, `store/screenshot.png`
 
 **Homepage URL:** https://github.com/YianXie/jd-declutter
 

@@ -1,4 +1,5 @@
 // Renders the Chrome Web Store images in store/. The popup shown is the real one.
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 import { launch, openPopup } from "../tests/browser.js";
 
@@ -36,6 +37,28 @@ const screenshot = `<style>
   ${list("Kept", "✓", ["Search and categories", "Prices, subsidies and discounts", "Delivery and warranties", "Reviews", "Checkout, completely untouched"])}
 </main>`;
 
+// The two home page shots are real captures, cropped by hand to 1280x800.
+const shot = async (label, file) =>
+  `<figure><figcaption>${label}</figcaption><img src="data:image/png;base64,${await readFile(
+    new URL(`../store/${file}.png`, import.meta.url),
+    "base64",
+  )}"></figure>`;
+
+const beforeAfter = `<style>
+  body { margin: 0; height: 800px; box-sizing: border-box; padding: 88px 24px; background: #f6f6f8;
+    color: #1c1d21; font: 28px/1.4 system-ui, sans-serif; text-align: center; }
+  h1 { margin: 0 0 64px; font-size: 60px; line-height: 1.1; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: 16px; font-weight: 600; }
+  img { display: block; width: 100%; border-radius: 12px; box-shadow: 0 8px 32px #0003; }
+</style>
+<h1>JD.com, minus the clutter</h1>
+<main>
+  ${await shot("Before", "screenshot-home-before")}
+  ${await shot("After", "screenshot-home")}
+</main>`;
+
 const tile = `<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" style="display:block">
   <rect width="440" height="280" fill="#e1251b"/>
   <g fill="#fff">
@@ -48,6 +71,7 @@ const tile = `<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" vie
 const browser = await chromium.launch();
 for (const [name, width, height, html] of [
   ["screenshot", 1280, 800, screenshot],
+  ["before-after", 1280, 800, beforeAfter],
   ["promo-tile", 440, 280, tile],
 ]) {
   const page = await browser.newPage({ viewport: { width, height } });

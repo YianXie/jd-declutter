@@ -3,6 +3,10 @@
 A Chrome extension that strips the ads, coupons, red packets, recommendation
 feeds and other distractions from [JD.com](https://www.jd.com/).
 
+| Before | After |
+| --- | --- |
+| ![JD.com home page full of banners, promo tiles and a product feed](store/screenshot-home-before.png) | ![The same page with only search, categories, a login card and the footer](store/screenshot-home.png) |
+
 | Page | Removed | Kept |
 | --- | --- | --- |
 | Home | Product feed and promo tiles, 摸鱼入口, 短剧, 签到, coupons, red packets | Search, categories, account card, footer |
@@ -43,7 +47,7 @@ npm install
 npx playwright install chromium
 npm test        # real extension in Chromium, against tests/fixtures/
 npm run icons   # regenerate icons/
-npm run store-images   # regenerate the images in store/
+npm run store-images   # regenerate the composed images in store/
 npm run zip     # package artifacts/jd-declutter.zip for the Chrome Web Store
 ```
 
